@@ -1,0 +1,64 @@
+# Configuration for DistilBERT API Encoder Training
+# Used for predicting output length for API models (GPT-4, Claude, etc.)
+
+# Model Configuration
+model:
+  encoder: "distilbert-base-uncased"  # Base encoder model
+  # Alternative encoders:
+  # - "distilbert-base-cased"
+  # - "bert-base-uncased" (larger, slower)
+  # - "sentence-transformers/all-MiniLM-L6-v2" (good for semantic similarity)
+
+  max_length: 512  # Maximum input sequence length
+  include_sampling_params: false  # Whether to include temperature, top_k, top_p
+
+  prediction_head:
+    hidden_dims: [512, 256]
+    dropout: 0.1
+
+# Binning Configuration
+bins:
+  num_bins: 20
+  min_length: 1
+  max_length: 8192
+  scale: "log"  # "log" or "linear"
+
+# Training Configuration
+training:
+  epochs: 10
+  batch_size: 32
+  learning_rate: 2e-5
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  warmup_ratio: 0.1
+
+  # Early stopping
+  early_stopping_patience: 5
+
+  # Scheduler
+  scheduler: "cosine"  # "cosine" or "onecycle"
+
+# Loss Configuration
+loss:
+  lambda_weight: 0.95  # Weight for cross-entropy (vs MSE)
+  label_smoothing: 0.0
+  soft_label_temperature: 1.0  # Temperature for soft label generation
+
+# Data Configuration
+data:
+  train_split: 0.9
+  num_workers: 4
+  pin_memory: true
+
+# GPU Configuration
+gpu:
+  precision: "fp16"  # "fp32" or "fp16"
+  compile_model: false  # torch.compile (requires PyTorch 2.0+)
+
+# Logging
+logging:
+  log_every: 100  # Log every N steps
+  save_every: 5   # Save checkpoint every N epochs
+
+# Random seed
+seed: 42

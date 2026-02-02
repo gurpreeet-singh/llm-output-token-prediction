@@ -1,0 +1,28 @@
+# Core ML dependencies
+torch>=2.1.0
+transformers>=4.35.0
+safetensors>=0.4.0
+accelerate>=0.24.0
+datasets>=2.14.0  # For loading HuggingFace datasets
+tiktoken>=0.5.0   # For GPT-4o tokenization
+
+# API framework
+fastapi>=0.104.0
+uvicorn>=0.24.0
+pydantic>=2.0.0
+
+# Scientific computing
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Configuration
+pyyaml>=6.0.0
+omegaconf>=2.3.0
+
+# Utilities
+tqdm>=4.66.0
+loguru>=0.7.0
+
+# Development
+pytest>=7.4.0
+httpx>=0.25.0

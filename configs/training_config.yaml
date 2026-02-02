@@ -1,0 +1,57 @@
+# Training configuration for LLM Output Token Prediction
+
+# Model settings
+model:
+  name: "meta-llama/Meta-Llama-3-8B-Instruct"
+  hidden_size: 4096  # Llama-3-8B hidden size
+  prediction_head:
+    hidden_dims: [512, 256]
+    dropout: 0.1
+    num_bins: 20
+
+# Training hyperparameters
+training:
+  optimizer: "adamw"
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  epochs: 10
+  batch_size: 16
+  gradient_accumulation_steps: 1
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+
+# Loss configuration
+loss:
+  lambda_weight: 0.95  # CE weight, MSE weight = 1 - lambda
+  label_smoothing: 0.0
+
+# Binning configuration
+bins:
+  num_bins: 20
+  min_length: 1
+  max_length: 8192
+  scale: "log"  # "linear" or "log"
+
+# Data settings
+data:
+  max_input_length: 8192
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  num_workers: 4
+
+# GPU optimization (L4 GPU)
+gpu:
+  precision: "fp16"
+  use_tf32: true
+  compile_model: true
+  compile_mode: "reduce-overhead"
+
+# Logging
+logging:
+  log_every_n_steps: 100
+  eval_every_n_steps: 500
+  save_every_n_steps: 1000
+
+# Reproducibility
+seed: 42

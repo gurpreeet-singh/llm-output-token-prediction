@@ -1,0 +1,17 @@
+# Llama model configuration
+
+model_name: "meta-llama/Meta-Llama-3-8B-Instruct"
+model_type: "open_source"
+
+# Model architecture
+hidden_size: 4096
+num_layers: 32
+num_attention_heads: 32
+
+# Tokenizer
+tokenizer_name: "meta-llama/Meta-Llama-3-8B-Instruct"
+max_length: 8192
+
+# Memory budget for L4 (24GB)
+# Llama-3-8B: ~16GB, leaving ~8GB for activations
+recommended_batch_size: 4

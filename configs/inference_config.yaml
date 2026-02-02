@@ -1,0 +1,53 @@
+# Inference configuration for LLM Output Token Prediction
+
+# Default model for inference (EGTP mode)
+model:
+  name: "meta-llama/Meta-Llama-3-8B-Instruct"
+  checkpoint_path: null  # Path to trained prediction head weights
+  type: "egtp"  # Use EGTP (entropy-guided token pooling)
+
+# Inference settings
+inference:
+  batch_size: 8
+  max_input_length: 8192
+
+# GPU optimization (L4 GPU)
+gpu:
+  precision: "fp16"
+  use_tf32: true
+  compile_model: true
+  compile_mode: "reduce-overhead"
+
+# API server settings
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 1
+  timeout: 60
+
+# Model pricing (per 1K tokens) for cost estimation
+pricing:
+  gpt-4:
+    input: 0.03
+    output: 0.06
+  gpt-4-turbo:
+    input: 0.01
+    output: 0.03
+  gpt-3.5-turbo:
+    input: 0.0005
+    output: 0.0015
+  claude-3-opus:
+    input: 0.015
+    output: 0.075
+  claude-3-sonnet:
+    input: 0.003
+    output: 0.015
+  claude-3-haiku:
+    input: 0.00025
+    output: 0.00125
+  qwen2.5-7b-instruct:
+    input: 0.0
+    output: 0.0
+  llama-3-8b:
+    input: 0.0
+    output: 0.0

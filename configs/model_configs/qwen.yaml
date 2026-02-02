@@ -1,0 +1,17 @@
+# Qwen model configuration
+
+model_name: "Qwen/Qwen2.5-7B-Instruct"
+model_type: "open_source"
+
+# Model architecture
+hidden_size: 3584
+num_layers: 28
+num_attention_heads: 28
+
+# Tokenizer
+tokenizer_name: "Qwen/Qwen2.5-7B-Instruct"
+max_length: 32768
+
+# Memory budget for L4 (24GB)
+# Qwen2.5-7B: ~14GB, leaving ~10GB for activations
+recommended_batch_size: 8

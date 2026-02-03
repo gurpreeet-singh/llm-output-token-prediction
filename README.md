@@ -12,8 +12,8 @@ Predict LLM output token counts based on the ICLR 2026 paper "Predicting LLM Out
 
 ```bash
 # Clone repository
-git clone https://github.com/YOUR_USERNAME/llm_output_token_prediction.git
-cd llm_output_token_prediction
+git clone https://github.com/gurpreeet-singh/llm-output-token-prediction.git
+cd llm-output-token-prediction
 
 # Install dependencies (minimal for inference)
 pip install -r requirements-inference.txt
@@ -43,7 +43,38 @@ Token Range:      548-891
 
 **Model weights (~766 MB) are NOT included in git due to size.**
 
-Download from: `[ADD YOUR LINK - HuggingFace Hub / Google Drive]`
+### Option 1: HuggingFace Hub (Recommended)
+
+```bash
+pip install huggingface_hub
+
+python -c "
+from huggingface_hub import hf_hub_download
+import os
+
+os.makedirs('checkpoints/gpt4o_encoder', exist_ok=True)
+
+# Download model
+hf_hub_download(
+    repo_id='gurpreets64/gpt4o-output-token-predictor',
+    filename='best_model.pt',
+    local_dir='checkpoints/gpt4o_encoder'
+)
+
+# Download config
+hf_hub_download(
+    repo_id='gurpreets64/gpt4o-output-token-predictor',
+    filename='config.yaml',
+    local_dir='checkpoints/gpt4o_encoder'
+)
+print('Model downloaded!')
+"
+```
+
+### Option 2: Direct Download
+
+- **Model**: [best_model.pt](https://huggingface.co/gurpreets64/gpt4o-output-token-predictor/resolve/main/best_model.pt)
+- **Config**: [config.yaml](https://huggingface.co/gurpreets64/gpt4o-output-token-predictor/resolve/main/config.yaml)
 
 Place at:
 ```
